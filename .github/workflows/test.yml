@@ -7,7 +7,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: YosysHQ/setup-oss-cad-suite@v4
-        with: { version: '2026-12-26' }
+        with: { version: '2026-12-26', github-token: '${{ github.token }}' }
       - run: sudo apt-get update -q && sudo apt-get install -yq z3
       - run: make lint
       - run: make test
