@@ -1,0 +1,13 @@
+name: test
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: YosysHQ/setup-oss-cad-suite@v4
+        with: { version: '2026-12-26' }
+      - run: sudo apt-get update -q && sudo apt-get install -yq z3
+      - run: make lint
+      - run: make test
